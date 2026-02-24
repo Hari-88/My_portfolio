@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Developer · Portfolio + Chatbot</title>
+    <!-- Google Font & Font Awesome -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #fff;
+        scroll-behavior: smooth;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        padding: 15px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        flex-wrap: wrap;
+      }
+
+      nav h2 {
+        color: #00f5d4;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 10px;
+      }
+
+      nav ul li {
+        margin-left: 20px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        transition: 0.3s;
+        padding: 5px 0;
+        border-bottom: 2px solid transparent;
+      }
+
+      nav ul li a:hover {
+        color: #00f5d4;
+        border-bottom-color: #00f5d4;
+      }
+
+      /* Sections */
+      section {
+        min-height: 100vh;
+        padding: 120px 10% 80px;
+        animation: fadeIn 1.5s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Home - now with flex for photo & text */
+      .home {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+      }
+
+      .home-content {
+        flex: 2;
+      }
+
+      .home-content h1 {
+        font-size: 54px;
+        background: linear-gradient(90deg, #00f5d4, #00bbf9);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        line-height: 1.2;
+      }
+
+      .home-content p {
+        margin-top: 25px;
+        font-size: 18px;
+        max-width: 650px;
+        opacity: 0.9;
+      }
+
+      /* Photo Container */
+      .photo-container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .profile-photo {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #00f5d4;
+        box-shadow: 0 0 30px rgba(0, 245, 212, 0.5);
+        transition: 0.4s;
+        background: #203a43; /* fallback color */
+      }
+
+      .profile-photo:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 40px #00f5d4;
+        border-color: white;
+      }
+
+      /* cards */
+      .card-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 30px 25px;
+        border-radius: 20px;
+        transition: 0.4s;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(4px);
+        box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
+      }
+
+      .card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 0 25px #00f5d4;
+        border-color: #00f5d4;
+      }
+
+      .card h3 {
+        margin-bottom: 10px;
+        font-size: 1.4rem;
+      }
+
+      .card p {
+        font-size: 0.95rem;
+        opacity: 0.85;
+      }
+
+      .highlight {
+        color: #00f5d4;
+        font-weight: 600;
+      }
+
+      .internship {
+        margin-top: 30px;
+        padding: 25px 30px;
+        background: rgba(0, 0, 0, 0.5);
+        border-left: 6px solid #00f5d4;
+        border-radius: 16px;
+        transition: 0.4s;
+        backdrop-filter: blur(4px);
+      }
+
+      .internship:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 18px #00f5d480;
+      }
+
+      .internship h3 {
+        font-size: 1.6rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .internship p {
+        font-size: 1.1rem;
+      }
+
+      /* contact */
+      .contact a {
+        color: #00f5d4;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s;
+        border-bottom: 1px dotted transparent;
+      }
+
+      .contact a:hover {
+        border-bottom-color: #00f5d4;
+      }
+
+      .contact p {
+        margin: 20px 0;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .contact i {
+        color: #00f5d4;
+        width: 30px;
+        font-size: 1.5rem;
+      }
+
+      section > h1 {
+        font-size: 42px;
+        margin-bottom: 30px;
+        position: relative;
+        display: inline-block;
+      }
+      section > h1::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -10px;
+        width: 70px;
+        height: 4px;
+        background: #00f5d4;
+        border-radius: 4px;
+      }
+
+      /* ========== CHATBOT STYLES ========== */
+      .chatbot-toggle {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 65px;
+        height: 65px;
+        background: #00f5d4;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 25px rgba(0, 245, 212, 0.4);
+        transition: 0.3s;
+        z-index: 999;
+        border: 2px solid white;
+      }
+
+      .chatbot-toggle:hover {
+        transform: scale(1.1);
+        background: #00d4b8;
+      }
+
+      .chatbot-toggle i {
+        font-size: 30px;
+        color: #0f2027;
+      }
+
+      .chatbot-panel {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        width: 350px;
+        max-width: calc(100% - 60px);
+        background: rgba(20, 40, 45, 0.95);
+        backdrop-filter: blur(15px);
+        border-radius: 25px;
+        border: 1px solid rgba(0, 245, 212, 0.3);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6),
+          0 0 0 2px rgba(0, 245, 212, 0.2);
+        overflow: hidden;
+        display: none;
+        flex-direction: column;
+        z-index: 1001;
+        transition: 0.3s;
+      }
+
+      .chatbot-panel.active {
+        display: flex;
+      }
+
+      .chat-header {
+        background: rgba(0, 245, 212, 0.2);
+        padding: 18px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #00f5d4;
+      }
+
+      .chat-header h3 {
+        color: #00f5d4;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .chat-header i {
+        font-size: 1.5rem;
+      }
+
+      .close-chat {
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: 28px;
+        cursor: pointer;
+        line-height: 1;
+        transition: 0.2s;
+      }
+      .close-chat:hover {
+        color: #00f5d4;
+      }
+
+      .chat-messages {
+        height: 300px;
+        overflow-y: auto;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: rgba(0, 0, 0, 0.3);
+      }
+
+      .message {
+        max-width: 85%;
+        padding: 10px 16px;
+        border-radius: 22px;
+        font-size: 0.95rem;
+        word-wrap: break-word;
+        line-height: 1.4;
+      }
+
+      .incoming {
+        align-self: flex-start;
+        background: rgba(255, 255, 255, 0.1);
+        border-bottom-left-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .outgoing {
+        align-self: flex-end;
+        background: #00f5d4;
+        color: #0f2027;
+        font-weight: 500;
+        border-bottom-right-radius: 5px;
+      }
+
+      .chat-input-area {
+        display: flex;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.6);
+        gap: 10px;
+        border-top: 1px solid #00f5d4;
+      }
+
+      .chat-input-area input {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(0, 245, 212, 0.4);
+        border-radius: 40px;
+        padding: 12px 18px;
+        color: white;
+        font-size: 0.95rem;
+        outline: none;
+      }
+
+      .chat-input-area input::placeholder {
+        color: #aaa;
+      }
+
+      .chat-input-area button {
+        background: #00f5d4;
+        border: none;
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+        color: #0f2027;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 0 10px #00f5d4;
+      }
+
+      .chat-input-area button:hover {
+        background: #fff;
+      }
+
+      @media (max-width: 550px) {
+        .chatbot-panel {
+          width: 90%;
+          right: 5%;
+          bottom: 90px;
+        }
+      }
+
+      /* responsiveness */
+      @media (max-width: 900px) {
+        .home {
+          flex-direction: column-reverse;
+          text-align: center;
+        }
+        .home-content p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+
+      @media (max-width: 850px) {
+        nav {
+          flex-direction: column;
+          padding: 15px 20px;
+        }
+        nav ul {
+          margin-top: 12px;
+        }
+        .home h1 {
+          font-size: 42px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <h2>
+        <i class="fas fa-robot" style="margin-right: 8px"></i>AI Developer
+      </h2>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#internships">Internships</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Home Section with Photo -->
+    <section id="home" class="home">
+      <div class="home-content">
+        <h1>Professional AI Developer</h1>
+        <p>
+          I build intelligent systems, scalable backend architectures, and
+          data-driven AI solutions. Passionate about solving real-world problems
+          using Machine Learning, Data Analytics, and Modern AI Technologies.
+        </p>
+        <p style="font-size: 1.1rem; margin-top: 10px">
+          <i class="fas fa-check-circle" style="color: #00f5d4"></i>
+          <span class="highlight">3+ years</span> of hands‑on experience in AI &
+          backend.
+        </p>
+      </div>
+
+      <!-- ===== PHOTO LOCATION - REPLACE THE SRC WITH YOUR IMAGE ===== -->
+      <div class="photo-container">
+        <img
+          src="profile.jpg"
+          <!--
+          Change
+          this
+          to
+          your
+          photo
+          file
+          name
+          or
+          path
+          --
+        />
+
+        <!-- 
+          INSTRUCTIONS:
+          - Save your photo as "profile.jpg" in the same folder as this HTML file.
+          - If your photo is elsewhere, update the src accordingly, e.g.:
+              src="images/myphoto.png"
+              src="nodebox/photo.jpg"
+              src="https://your-site.com/photo.jpg"
+        -->
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h1>
+        <i class="fas fa-code" style="margin-right: 15px"></i>Technical Skills
+      </h1>
+      <div class="card-container">
+        <div class="card">
+          <h3><i class="fab fa-python"></i> Python Programming</h3>
+        </div>
+        <div class="card">
+          <h3><i class="fab fa-java"></i> Java Programming</h3>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-database"></i> SQL</h3>
+        </div>
+        <div class="card">
+          <h3><i class="fab fa-git-alt"></i> Git & GitHub</h3>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-table"></i> Microsoft Excel</h3>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-brain"></i> Machine Learning</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <h1><i class="fas fa-project-diagram"></i> Projects</h1>
+      <div
+        class="card-container"
+        style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))"
+      >
+        <div class="card">
+          <h3 class="highlight">
+            <i class="fas fa-water"></i> Water Level Prediction using XGBoost
+          </h3>
+          <p>
+            Built an AI prediction model using Machine Learning for forecasting
+            dam water levels with 92% accuracy. Deployed via Flask.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="highlight">
+            <i class="fas fa-lock"></i> Secure User Registration System
+          </h3>
+          <p>
+            Developed backend authentication system with encryption (bcrypt) and
+            database validation (PostgreSQL). Integrated JWT tokens.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="highlight">
+            <i class="fas fa-chart-line"></i> Real‑time Analytics Dashboard
+          </h3>
+          <p>
+            Interactive dashboard using Python Dash and Plotly for visualizing
+            business KPIs from SQL data streams.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internships Section -->
+    <section id="internships">
+      <h1><i class="fas fa-briefcase"></i> Internships</h1>
+      <div class="internship">
+        <h3>Science Intern – CodeSoft</h3>
+        <p>
+          Worked on <span class="highlight">Python</span>,
+          <span class="highlight">Machine Learning</span>,
+          <span class="highlight">Data Processing</span>. Developed predictive
+          models and automated data pipelines.
+        </p>
+      </div>
+      <div class="internship">
+        <h3>Data Analysis Intern – Ideal Formatic Group of Companies</h3>
+        <p>
+          Worked on <span class="highlight">SQL</span>,
+          <span class="highlight">Excel</span>,
+          <span class="highlight">Data Visualization</span>,
+          <span class="highlight">Python</span>. Built dashboards and optimised
+          queries for large datasets.
+        </p>
+      </div>
+      <div class="internship">
+        <h3>AI Research Intern – Tesseract Analytics</h3>
+        <p>
+          Applied <span class="highlight">NLP</span> and
+          <span class="highlight">Transformers</span> for sentiment analysis;
+          improved model efficiency by 20%.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <h1><i class="fas fa-address-card"></i> Contact Me</h1>
+      <p>
+        <i class="fas fa-envelope"></i>Email:
+        <a href="mailto:cphari08@gmail.com">cphari08@gmail.com</a>
+      </p>
+      <p>
+        <i class="fab fa-linkedin"></i>LinkedIn:
+        <a href="https://www.linkedin.com/in/ai-developer-demo" target="_blank"
+          >linkedin.com/in/ai-developer-demo</a
+        >
+      </p>
+      <p>
+        <i class="fab fa-github"></i>GitHub:
+        <a href="https://github.com/aidev-demo" target="_blank"
+          >github.com/aidev-demo</a
+        >
+      </p>
+      <p style="margin-top: 40px; opacity: 0.8">
+        <i class="fas fa-phone-alt"></i> +1 (555) 123-4567 (example)
+      </p>
+    </section>
+
+    <!-- ========== CHATBOT HTML ========== -->
+    <!-- Chat toggle button -->
+    <div class="chatbot-toggle" id="chatbotToggle">
+      <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <!-- Chat panel -->
+    <div class="chatbot-panel" id="chatbotPanel">
+      <div class="chat-header">
+        <h3><i class="fas fa-robot"></i> AI Assistant</h3>
+        <button class="close-chat" id="closeChat">&times;</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message incoming">
+          👋 Hi! I'm your virtual assistant. Ask me about skills, projects, or
+          experience.
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Type a message..."
+          autocomplete="off"
+        />
+        <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+
+    <!-- Simple chatbot logic (rule-based demo) -->
+    <script>
+      (function () {
+        // Toggle panel
+        const toggleBtn = document.getElementById("chatbotToggle");
+        const panel = document.getElementById("chatbotPanel");
+        const closeBtn = document.getElementById("closeChat");
+
+        function openPanel() {
+          panel.classList.add("active");
+        }
+        function closePanel() {
+          panel.classList.remove("active");
+        }
+
+        toggleBtn.addEventListener("click", openPanel);
+        closeBtn.addEventListener("click", closePanel);
+
+        // Chat logic
+        const messagesDiv = document.getElementById("chatMessages");
+        const inputField = document.getElementById("chatInput");
+        const sendBtn = document.getElementById("sendMessage");
+
+        // Predefined QA (portfolio related)
+        function getBotReply(userMsg) {
+          const msg = userMsg.toLowerCase();
+          if (msg.includes("skill") || msg.includes("technologies")) {
+            return "I'm skilled in Python, Java, SQL, Git, Excel, and Machine Learning.";
+          } else if (msg.includes("project") || msg.includes("work")) {
+            return "I've worked on Water Level Prediction (XGBoost), Secure Registration System, and an Analytics Dashboard.";
+          } else if (msg.includes("intern") || msg.includes("experience")) {
+            return "I did internships at CodeSoft (ML), Ideal Formatic (Data Analysis), and Tesseract Analytics (NLP).";
+          } else if (msg.includes("contact") || msg.includes("email")) {
+            return "You can reach me at cphari08@gmail.com or via LinkedIn.";
+          } else if (
+            msg.includes("hi") ||
+            msg.includes("hello") ||
+            msg.includes("hey")
+          ) {
+            return "Hello! How can I assist you today?";
+          } else if (msg.includes("thank")) {
+            return "You're welcome! 😊 Feel free to ask anything.";
+          } else {
+            return "I'm here to help with portfolio info. Ask about skills, projects, internships, or contact.";
+          }
+        }
+
+        function addMessage(text, type) {
+          const msgDiv = document.createElement("div");
+          msgDiv.classList.add("message", type);
+          msgDiv.textContent = text;
+          messagesDiv.appendChild(msgDiv);
+          // auto-scroll
+          messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function handleSend() {
+          const userText = inputField.value.trim();
+          if (userText === "") return;
+
+          // add user message
+          addMessage(userText, "outgoing");
+          inputField.value = "";
+
+          // bot typing delay (simulate)
+          setTimeout(() => {
+            const reply = getBotReply(userText);
+            addMessage(reply, "incoming");
+          }, 400);
+        }
+
+        sendBtn.addEventListener("click", handleSend);
+        inputField.addEventListener("keypress", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleSend();
+          }
+        });
+
+        // Optional: click outside to close (simple)
+        window.addEventListener("click", function (e) {
+          if (
+            !panel.contains(e.target) &&
+            !toggleBtn.contains(e.target) &&
+            panel.classList.contains("active")
+          ) {
+            closePanel();
+          }
+        });
+      })();
+    </script>
+
+    <!-- subtle footer -->
+    <div
+      style="
+        text-align: center;
+        padding: 30px;
+        background: #0a181e;
+        color: #88a4b0;
+      "
+    >
+      <p>© 2025 Professional AI Developer — built with chatbot integration</p>
+    </div>
+  </body>
+</html>
